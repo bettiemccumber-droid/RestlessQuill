@@ -59,6 +59,16 @@ function getPostIdFromUrl() {
 /** @type {Array<Object>} Article metadata (newest → oldest) */
 const ARTICLES = [
   {
+    id: 18,
+    date: '2026-11-26',
+    category: 'food',
+    categoryLabel: 'Food / 和食',
+    title: '実家への手土産にもおすすめ。家族で囲む特別な食卓にぴったり',
+    image: IMG.skynetOsechi,
+    excerpt: '帰省のたびに「何を持っていこう」と立ち止まる私。スーパーの詰め合わせでは伝えきれない気持ちを、届けてくれたのは重箱に並んだおせちと、かに本舗で見つけた冬のごちそうでした。',
+    slug: 'jikka-temiyage-osechi-takushoku'
+  },
+  {
     id: 17,
     date: '2026-08-04',
     category: 'product-recs',
@@ -157,16 +167,6 @@ const ARTICLES = [
     image: IMG.espresso,
     excerpt: 'I used to spend $6 a day at the café downstairs until I did the math and felt physically ill. The Breville Barista Express wasn\'t cheap, but my morning ritual is now the one part of my day I actually look forward to. The latte art is still terrible, but the coffee is perfect.',
     slug: 'espresso-machine-sanity'
-  },
-  {
-    id: 18,
-    date: '2025-11-26',
-    category: 'food',
-    categoryLabel: 'Food / 和食',
-    title: '実家への手土産にもおすすめ。家族で囲む特別な食卓にぴったり',
-    image: IMG.skynetOsechi,
-    excerpt: '帰省のたびに「何を持っていこう」と立ち止まる私。スーパーの詰め合わせでは伝えきれない気持ちを、届けてくれたのは重箱に並んだおせちと、かに本舗で見つけた冬のごちそうでした。',
-    slug: 'jikka-temiyage-osechi-takushoku'
   },
   {
     id: 4,
