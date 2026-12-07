@@ -838,6 +838,12 @@ function initPostDetail() {
 }
 
 /**
+ * 匠本舗（スカイネット）アフィリエイト計測URL
+ * @type {string}
+ */
+const SKYNET_AFF = 'https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni';
+
+/**
  * Returns full HTML body content for article id
  * @param {number} id
  * @returns {string}
@@ -1213,15 +1219,20 @@ function getArticleBody(id) {
         <strong>Prescription note:</strong> You'll need a valid, in-date prescription to order from <a href="https://www.linkbux.com/track/baccLGTfVYJl75_bf_aF0DCuD9_bgbkgCnprtEjpB5G0CyWtrp3jC_beBL5B5NMt1AI_bx1Gj6pzdJQ_bWUApv?url=https%3A%2F%2Fwww.feelgoodcontacts.com%2F" target="_blank" rel="noopener">Feel Good Contacts</a>. If yours has expired, book an eye test first — the site won't dispatch without verified details, and that's a feature, not a bug.
       </div>`,
     18: `
-      <p class="post-disclosure"><strong>PR</strong>｜本記事はプロモーションを含みます。</p>
+      <div class="pr-disclosure-banner" role="note" aria-label="広告表記">
+        <span class="pr-disclosure-badge">PR</span>
+        <p>本記事は広告・プロモーションを含みます（Ad／Sponsored）。掲載リンクからのご注文により、当サイトが紹介料を受け取る場合があります。</p>
+      </div>
       <p>実家が地方にあると、帰るたびに小さなプレッシャーがあります。「手ぶらは気まずい。でも、また定番のお菓子だけじゃ、気持ちが伝わらないな」——三十代になっても、駅のホームで一度立ち止まるんです。両親は「何もいらない」と言うのに、帰って一緒に食べる時間だけは、ちゃんと特別にしたい。</p>
-      <p>きっかけは、昨年の師走でした。義妹が「今年は重箱、通販で頼んだよ」と言ってくれたおせち。開けた瞬間、いつものダイニングが少しだけ料亭っぽくなって、父が黙って箸を進めたのを覚えています。あの表情が、「ありがとう」の代わりだった。そこから私は、産地直送のグルメ通販をちゃんと調べるようになり、今では<a href="https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni" target="_blank" rel="noopener sponsored">厳選特産品専門店・匠本舗</a>のページを何度も見返しています。</p>
+      <p>きっかけは、昨年の師走でした。義妹が「今年は重箱、通販で頼んだよ」と言ってくれたおせち。開けた瞬間、いつものダイニングが少しだけ料亭っぽくなって、父が黙って箸を進めたのを覚えています。あの表情が、「ありがとう」の代わりだった。そこから私は、産地直送のグルメ通販をちゃんと調べるようになり、今では<a href="${SKYNET_AFF}" class="link-standard" target="_blank" rel="noopener sponsored">厳選特産品専門店・匠本舗</a>のページを何度も見返しています。</p>
       <figure class="figure-full">
         <img src="images/skynet-osechi-cover.jpg" alt="三段重の京おせちが並んだ特別な食卓" width="900" height="506" loading="lazy">
         <figcaption>重箱を開けた瞬間、いつもの食卓が「お祝いの席」に変わる。</figcaption>
       </figure>
-      <p><a href="https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni" target="_blank" rel="noopener sponsored">匠本舗</a>を知ったのは、かに通販の<strong>かに本舗</strong>からでした。冬のたらばやずわい、むき身で届く蟹は、実家の冷凍庫にそのまま安心して預けられるサイズ感。何より、両親が「一人では注文できない量」をこちらから贈れるのが、遠方に住む子どもの役目だと感じます。</p>
-      <p>手土産として選ぶなら、歳末年始の<strong>おせち</strong>が私の定番になりつつあります。料亭監修の二段重・三段重は、写真以上に彩りが豊かで、和の古典から洋の一品まで、世代の好みがちょうど混ざる。母は黒豆から、父は海老や焼き物を静かに取り分ける。その間にこちらがお雑煮を準備すれば、市買いの一品では作れない「家族の正月」ができます。</p>
+      <p><a href="${SKYNET_AFF}" class="link-product" target="_blank" rel="noopener sponsored">匠本舗</a>を知ったのは、<a href="${SKYNET_AFF}" class="link-cta-text" target="_blank" rel="noopener sponsored">かに本舗</a>の冬のかに通販からでした。たらばやずわい、むき身で届く蟹は、実家の冷凍庫にそのまま預けられるサイズ感。何より、両親が「一人では注文できない量」をこちらから贈れるのが、遠方に住む子どもの役目だと感じます。サイト上では<a href="${SKYNET_AFF}" target="_blank" rel="noopener sponsored">かにしゃぶ用のセット</a>や斤量の違う詰め合わせも選べるので、食べる人数に合わせやすいのが助かりました。</p>
+      <p>手土産として選ぶなら、歳末年始の<strong>おせち通販</strong>が私の定番になりつつあります。料亭監修の二段重・三段重は、写真以上に彩りが豊かで、和の古典から洋の一品まで、世代の好みがちょうど混ざる。母は黒豆から、父は海老や焼き物を静かに取り分ける。その間にこちらがお雑煮を準備すれば、スーパーの詰め合わせでは作れない「家族の正月」ができます。</p>
+      <h2>帰省前に、私がメモしている三つのこと</h2>
+      <p>届け日は帰省日の前日か当日午前中に設定する。冷凍・冷蔵の扱いを両親に短く説明する。そして、過去に食べた料理のメモを見ながら重箱を選ぶ——たったこれだけで、失敗がぐっと減ります。<a href="${SKYNET_AFF}" class="link-standard" target="_blank" rel="noopener sponsored">匠本舗</a>は商品ページに人数目安やお届けに関する注意が載っているので、電話で母に確認しながら画面を見られるのも、オンラインならではだと思います。</p>
       <figure class="figure-grid">
         <figure>
           <img src="images/skynet-jubako-wayo.jpg" alt="和洋中が詰まった一段重のおせち" width="400" height="300" loading="lazy">
@@ -1233,32 +1244,39 @@ function getArticleBody(id) {
         </figure>
       </figure>
       <div class="sponsor-widget">
-        <span class="sponsor-label">PR</span>
+        <span class="sponsor-label sponsor-label-pr">PR · 広告</span>
         <div class="sponsor-logo">匠本舗</div>
         <div class="sponsor-text">
-          <p>おせち・かにの通販なら匠本舗（かに本舗）。お届け日の指定や年末年始の配送にも対応。会員は購入額の一部がポイント還元されます。</p>
+          <p>おせち・かにの通販なら<a href="${SKYNET_AFF}" target="_blank" rel="noopener sponsored">匠本舗（かに本舗）</a>。お届け日の指定や年末年始の配送にも対応。会員は購入額の一部がポイント還元されます。</p>
         </div>
-        <a href="https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni" class="btn btn-primary" target="_blank" rel="noopener sponsored">匠本舗 公式サイトを見る →</a>
+        <a href="${SKYNET_AFF}" class="btn btn-primary" target="_blank" rel="noopener sponsored">公式サイトでメニューを見る →</a>
       </div>
-      <p>通販で食品を贈るとき、私が気にするのは三点だけです。届くまでの目安がはっきりしていること、化粧箱のまま渡せること、そして「説明しすぎなくても伝わる品質」であること。<a href="https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni" target="_blank" rel="noopener sponsored">かに本舗</a>のサイトは、商品ごとに素材やお届けの注意が読みやすく、初めて贈る人でも迷いにくい。帰省日に合わせて届けてくれるので、荷物を抱えて新幹線に乗らなくて済むのも、膝が楽でうれしい現実です。</p>
+      <p>通販で食品を贈るとき、私が気にするのは三点だけです。届くまでの目安がはっきりしていること、化粧箱のまま渡せること、そして「説明しすぎなくても伝わる品質」であること。<a href="${SKYNET_AFF}" class="link-product" target="_blank" rel="noopener sponsored">かに本舗</a>では、ずわい・たらば・毛蟹など旬ごとのラインナップがまとまって見られます。初めて贈る人でも、素材や保管方法が読みやすい。荷物を抱えて新幹線に乗らなくて済むのは、年を重ねると本当にありがたい。</p>
       <figure class="figure-float right">
         <img src="images/skynet-osechi-nidan.jpg" alt="特大の二段重おせち" width="400" height="300" loading="lazy">
         <figcaption>人数が多い実家なら、二段重・特大サイズも選択肢に。</figcaption>
       </figure>
       <p>正直、昔は「通販＝ちょっと寂しい手土産」と思っていました。でも、箱を開けて一緒に「おいしいね」と言える回数が増えると、価値の正体がわかります。贈る側も食べる側も、準備の負担が減って、会話の時間だけが残る。それが、私にとっての特別な食卓です。</p>
+      <h2>おせちと蟹、どちらを実家に送る？</h2>
+      <p>正月らしさを前面に出すならおせち、年越し〜新年のごちそう感なら蟹——という分け方をしています。うちは「三十日夜は蟹、元旦はおせち」という年もあれば、忙しい年はおせち一本にまとめる年もあります。どちらも<a href="${SKYNET_AFF}" class="link-cta-text" target="_blank" rel="noopener sponsored">同じお店で注文できる</a>ので、帰省日程が決まってからまとめて届け日を調整できるのが楽です。</p>
       <div class="clearfix">
-        <p>年末に実家へ向かう前の一週間、私はいま、おせちのメニュー表を画面で眺めながら母に電話しています。「昆布巻き、苦手じゃなくなった？」「蟹は刺身でいい？」小さな確認のやりとりが、帰る楽しみになりました。明太子や京の佃煮など、普段は惜しんで買わないラインナップもあり、義理の妹への内祝いにも使えそうだとメモしています。</p>
+        <p>年末に実家へ向かう前の一週間、私はいま、おせちのメニュー表を画面で眺めながら母に電話しています。「昆布巻き、苦手じゃなくなった？」「蟹は刺身でいい？」小さな確認のやりとりが、帰る楽しみになりました。<a href="${SKYNET_AFF}" class="link-standard" target="_blank" rel="noopener sponsored">明太子</a>や京の佃煮など、普段は惜しんで買わないラインナップもあり、義理の妹への内祝いにも使えそうだとメモしています。</p>
       </div>
       <figure class="figure-float">
         <img src="images/skynet-osechi-wagozen.jpg" alt="割烹監修の高級おせち重箱" width="400" height="300" loading="lazy">
         <figcaption>北陸の割烹仕立てなど、土地の味を実家に届ける贈り物にも。</figcaption>
       </figure>
+      <p>両親の家には、まだ「お正月くらいはちゃんとした食事を」と言う義理堅い空気があります。だからこそ、重箱の蓋を開けたときに少し誇らしげな顔をするのを見るのが、遠くに住む私の小さな朗らかさでもある。通販だからこそ届く、地方の味や料亭仕立ての一品は、帰省ギフトとして心に残りやすいと感じています。</p>
       <h2>手土産に迷ったら、まず「一緒に食べる日」を決める</h2>
-      <p>ブランド品や地域の名産より先に、「いつ、誰と、何を食べたいか」を決めると選びやすいです。正月前後ならおせち、年越し近ければ蟹。そして、迷ったときは<a href="https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni" target="_blank" rel="noopener sponsored">匠本舗の通販サイト</a>で届け日と人数を確認する。それだけで、ギフトが「物」から「思い出の入口」に変わります。</p>
+      <p>ブランド品や地域の名産より先に、「いつ、誰と、何を食べたいか」を決めると選びやすいです。正月前後ならおせち、年越し近ければ蟹。迷ったときは<a href="${SKYNET_AFF}" class="link-product" target="_blank" rel="noopener sponsored">匠本舗の通販サイト</a>で届け日と人数を確認する。それだけで、ギフトが「物」から「思い出の入口」に変わります。</p>
       <h2>家族への贈り物として、また頼みたいと思った理由</h2>
-      <p>派手なコピーではなく、届いたあとの静かな満足感。箸が進む音、湯のみを置く音、テレビの音量を少し下げる父。そういう日常の一部として美味しいものが入ってきてくれることに、感謝しています。来年の帰省も、きっと同じように——写真より少しだけ早く届く重箱を、玄関で受け取りたいと思います。</p>
+      <p>派手なコピーではなく、届いたあとの静かな満足感。箸が進む音、湯のみを置く音、テレビの音量を少し下げる父。そういう日常の一部として美味しいものが入ってきてくれることに、感謝しています。来年の帰省も、写真より少しだけ早く届く重箱を、玄関で受け取りたいと思います。</p>
+      <div class="pr-disclosure-banner" role="note">
+        <span class="pr-disclosure-badge">Ad</span>
+        <p>以上、プロモーションを含む記事でした。お買い物の際は<a href="${SKYNET_AFF}" class="link-cta-text" target="_blank" rel="noopener sponsored">匠本舗（かに本舗）公式サイト</a>の表記・配送条件をご確認ください。</p>
+      </div>
       <div class="callout-platform">
-        <strong>ご注文前に：</strong>食品の性質上、出荷後のキャンセル・返品ができない場合があります。届きましたら内容をすぐご確認ください。詳しくは<a href="https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni" target="_blank" rel="noopener sponsored">匠本舗（かに本舗）</a>の案内をご参照ください。
+        <strong>ご注文前に：</strong>食品の性質上、出荷後のキャンセル・返品ができない場合があります。届きましたら内容をすぐご確認ください。詳しくは<a href="${SKYNET_AFF}" target="_blank" rel="noopener sponsored">匠本舗（かに本舗）</a>の案内をご参照ください。
       </div>`
   };
 

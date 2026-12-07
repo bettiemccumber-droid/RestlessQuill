@@ -1033,6 +1033,65 @@ h1, h2, h3, h4 {
   color: #5c534a;
 }
 
+.pr-disclosure-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 0 0 2rem;
+  padding: 1.1rem 1.35rem;
+  background: linear-gradient(135deg, #fff9e8 0%, #fff3cc 100%);
+  border: 2px solid #d4a017;
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 8px rgba(212, 160, 23, 0.2);
+}
+
+.pr-disclosure-badge {
+  flex-shrink: 0;
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #1a1a1a;
+  background: #f0c419;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+
+.pr-disclosure-banner p {
+  margin: 0;
+  flex: 1 1 12rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4a4035;
+  line-height: 1.5;
+}
+
+.article-body a.link-cta-text {
+  font-weight: 700;
+  color: #8b4513;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.article-body a.link-cta-text:hover {
+  color: var(--color-accent);
+}
+
+.sponsor-label-pr {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #1a1a1a;
+  background: #f0c419;
+  border-radius: 4px;
+}
+
 .figure-full,
 .figure-float,
 .figure-grid {
