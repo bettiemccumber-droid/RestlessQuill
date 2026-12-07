@@ -4,33 +4,33 @@
 
 /** Local image assets (sourced from Unsplash, bundled for reliability) */
 const IMG = {
-  smartWatch: 'images/smart-watch.jpg',
-  wardrobe: 'images/wardrobe.jpg',
-  espresso: 'images/espresso.jpg',
-  plannerDesk: 'images/planner-desk.jpg',
-  phoneApps: 'images/phone-apps.jpg',
-  riceFood: 'images/rice-food.jpg',
-  journalBooks: 'images/journal-books.jpg',
-  fashionNeutral: 'images/fashion-neutral.jpg',
-  standingDesk: 'images/standing-desk.jpg',
-  writingDesk: 'images/writing-desk.jpg',
-  handHealth: 'images/hand-health.jpg',
-  chargingDock: 'images/charging-dock.jpg',
-  kitchenCooking: 'images/kitchen-cooking.jpg',
-  streetStyle: 'images/street-style.jpg',
-  coffeeCup: 'images/coffee-cup.jpg',
-  morningKitchen: 'images/morning-kitchen.jpg',
-  coffeeMorning: 'images/coffee-morning.jpg',
-  aboutTeam: 'images/about-team.jpg',
-  authorAvatar: 'images/author-avatar.jpg',
-  galleryWall: 'images/gallery-wall.jpg',
-  murciFashion: 'images/murci-fashion.jpg',
-  mintBoutique: 'images/mint-boutique.jpg',
-  vekHome: 'images/21vek-home.jpg',
-  mauiJim: 'images/maui-jim-sunglasses.jpg',
-  lskdActivewear: 'images/lskd-activewear.jpg',
-  feelGoodContacts: 'images/feelgood-contacts.jpg',
-  skynetOsechi: 'images/skynet-osechi-cover.jpg'
+  smartWatch: '/images/smart-watch.jpg',
+  wardrobe: '/images/wardrobe.jpg',
+  espresso: '/images/espresso.jpg',
+  plannerDesk: '/images/planner-desk.jpg',
+  phoneApps: '/images/phone-apps.jpg',
+  riceFood: '/images/rice-food.jpg',
+  journalBooks: '/images/journal-books.jpg',
+  fashionNeutral: '/images/fashion-neutral.jpg',
+  standingDesk: '/images/standing-desk.jpg',
+  writingDesk: '/images/writing-desk.jpg',
+  handHealth: '/images/hand-health.jpg',
+  chargingDock: '/images/charging-dock.jpg',
+  kitchenCooking: '/images/kitchen-cooking.jpg',
+  streetStyle: '/images/street-style.jpg',
+  coffeeCup: '/images/coffee-cup.jpg',
+  morningKitchen: '/images/morning-kitchen.jpg',
+  coffeeMorning: '/images/coffee-morning.jpg',
+  aboutTeam: '/images/about-team.jpg',
+  authorAvatar: '/images/author-avatar.jpg',
+  galleryWall: '/images/gallery-wall.jpg',
+  murciFashion: '/images/murci-fashion.jpg',
+  mintBoutique: '/images/mint-boutique.jpg',
+  vekHome: '/images/21vek-home.jpg',
+  mauiJim: '/images/maui-jim-sunglasses.jpg',
+  lskdActivewear: '/images/lskd-activewear.jpg',
+  feelGoodContacts: '/images/feelgood-contacts.jpg',
+  skynetOsechi: '/images/skynet-osechi-cover.jpg'
 };
 
 /**
@@ -459,8 +459,9 @@ function renderStars(count) {
 async function loadComponent(componentPath, targetId) {
   const target = document.getElementById(targetId);
   if (!target) return;
+  const url = componentPath.startsWith('/') ? componentPath : `/${componentPath}`;
   try {
-    const response = await fetch(componentPath);
+    const response = await fetch(url);
     if (!response.ok) throw new Error(`Failed to load ${componentPath}`);
     target.innerHTML = await response.text();
   } catch (err) {
@@ -613,8 +614,9 @@ async function initFeaturedProducts() {
  * @returns {Promise<Element|null>}
  */
 async function fetchComponentTemplate(path) {
+  const url = path.startsWith('/') ? path : `/${path}`;
   try {
-    const response = await fetch(path);
+    const response = await fetch(url);
     if (!response.ok) return null;
     const html = await response.text();
     const wrapper = document.createElement('div');
@@ -987,7 +989,7 @@ function getArticleBody(id) {
       <p>I bought the Oura Ring because I was tired of my Apple Watch buzzing me awake at 6 AM with a "time to stand" notification while I was still half asleep. A friend swore the ring was different — quieter, less demanding, more informative. I was skeptical but desperate enough to try anything that might help me sleep better.</p>
       <p>Within the first week, the sleep data alone justified the purchase. I learned I was waking up four to six times a night without realizing it. The ring tracked my heart rate variability, body temperature trends, and readiness scores with a level of detail my watch never offered. I started adjusting my evening routine based on what the data showed, not what some generic wellness article recommended.</p>
       <figure class="figure-float">
-        <img src="images/hand-health.jpg" alt="Smart ring on hand" width="400" height="300" loading="lazy">
+        <img src="/images/hand-health.jpg" alt="Smart ring on hand" width="400" height="300" loading="lazy">
         <figcaption>The ring is subtle enough that most people don't notice it.</figcaption>
       </figure>
       <p>The activity tracking is less impressive than dedicated sports watches, and I'll admit that openly. If you're training for a marathon, this isn't your device. But for daily movement, step counts, and general activity awareness, it does the job without making me feel like I'm wearing a computer on my wrist.</p>
@@ -1005,11 +1007,11 @@ function getArticleBody(id) {
       </div>
       <figure class="figure-grid">
         <figure>
-          <img src="images/smart-watch.jpg" alt="Ring closeup" width="400" height="300" loading="lazy">
+          <img src="/images/smart-watch.jpg" alt="Ring closeup" width="400" height="300" loading="lazy">
           <figcaption>Close-up of the titanium finish.</figcaption>
         </figure>
         <figure>
-          <img src="images/charging-dock.jpg" alt="Charging dock" width="400" height="300" loading="lazy">
+          <img src="/images/charging-dock.jpg" alt="Charging dock" width="400" height="300" loading="lazy">
           <figcaption>The charging dock — easy to misplace.</figcaption>
         </figure>
       </figure>
@@ -1022,7 +1024,7 @@ function getArticleBody(id) {
       <p>I stood in my closet last December and counted 47 items I hadn't worn in over a year. Dresses from impulse purchases, jeans from a trend I never embraced, sweaters that felt right in the store and wrong at home. The pile of unworn clothes wasn't just wasteful — it was a record of every moment I let marketing convince me I needed something new.</p>
       <p>So I made a rule: ten pieces this year. Not ten outfits — ten individual items. A coat, a pair of boots, two shirts, whatever. Each purchase requires a week of consideration and a written justification in my notebook. It sounds extreme, but I've already broken the habit of opening shopping apps when I'm bored.</p>
       <figure class="figure-float right">
-        <img src="images/wardrobe.jpg" alt="Minimal wardrobe" width="400" height="300" loading="lazy">
+        <img src="/images/wardrobe.jpg" alt="Minimal wardrobe" width="400" height="300" loading="lazy">
         <figcaption>My entire winter wardrobe fits on one rack now.</figcaption>
       </figure>
       <p>Fast fashion didn't die for me because of ethics alone — though the environmental argument matters. It died because I finally admitted that $25 tops don't make me feel good. They make me feel cheap. The fabrics pill after two washes, the seams twist, and I end up donating them within months anyway.</p>
@@ -1040,11 +1042,11 @@ function getArticleBody(id) {
       </div>
       <figure class="figure-grid">
         <figure>
-          <img src="images/kitchen-cooking.jpg" alt="Fabric texture" width="400" height="300" loading="lazy">
+          <img src="/images/kitchen-cooking.jpg" alt="Fabric texture" width="400" height="300" loading="lazy">
           <figcaption>Quality fabric lasts — cheap fabric betrays you quickly.</figcaption>
         </figure>
         <figure>
-          <img src="images/street-style.jpg" alt="Street style" width="400" height="300" loading="lazy">
+          <img src="/images/street-style.jpg" alt="Street style" width="400" height="300" loading="lazy">
           <figcaption>Less stuff, more intention.</figcaption>
         </figure>
       </figure>
@@ -1054,7 +1056,7 @@ function getArticleBody(id) {
       <p>I used to leave my apartment every morning and walk to the café downstairs for a $6 latte. It felt like a small luxury — a ritual, a treat, a reason to leave the house. Then I multiplied $6 by 260 workdays and realized I was spending $1,560 a year on coffee I could make at home.</p>
       <p>The <a href="#" class="link-product">Breville Barista Express</a> wasn't an impulse buy. I researched for three months, read Reddit threads, watched YouTube reviews, and still felt nervous clicking purchase on a $500 machine. My partner thought I was insane. My barista friend thought I was betraying the craft.</p>
       <figure class="figure-float">
-        <img src="images/coffee-cup.jpg" alt="Latte art" width="400" height="300" loading="lazy">
+        <img src="/images/coffee-cup.jpg" alt="Latte art" width="400" height="300" loading="lazy">
         <figcaption>My latte art is improving — slowly.</figcaption>
       </figure>
       <p>Three months later, I haven't been to that café once. The espresso is better than what they served — richer, more balanced, with crema that actually holds. The built-in grinder means I grind fresh beans every morning, and the difference from pre-ground supermarket coffee is not subtle. It's dramatic.</p>
@@ -1072,11 +1074,11 @@ function getArticleBody(id) {
       </div>
       <figure class="figure-grid">
         <figure>
-          <img src="images/espresso.jpg" alt="Espresso machine" width="400" height="300" loading="lazy">
+          <img src="/images/espresso.jpg" alt="Espresso machine" width="400" height="300" loading="lazy">
           <figcaption>The machine dominates my counter — worth the space.</figcaption>
         </figure>
         <figure>
-          <img src="images/morning-kitchen.jpg" alt="Morning kitchen" width="400" height="300" loading="lazy">
+          <img src="/images/morning-kitchen.jpg" alt="Morning kitchen" width="400" height="300" loading="lazy">
           <figcaption>Morning ritual: beans, grind, pull, froth.</figcaption>
         </figure>
       </figure>
@@ -1089,7 +1091,7 @@ function getArticleBody(id) {
       <p>Moving into a new apartment always surfaces the same problem: you need a kettle, a lamp, maybe a vacuum, and suddenly you're juggling six browser tabs comparing prices you don't fully trust. A friend in Minsk mentioned <a href="https://www.linkbux.com/track/74539HiGqCajgt0oy6skDAkUMzy2rI9tQlaIYmA6zGqp_adWmhY_aSWZnwBJzFzab306lc?url=https%3A%2F%2Fwww.21vek.by%2F" class="link-product" target="_blank" rel="noopener">21vek BY</a>, and I spent an evening browsing out of curiosity. I wasn't expecting to actually buy anything — but the site earned a bookmark.</p>
       <p><a href="https://www.linkbux.com/track/74539HiGqCajgt0oy6skDAkUMzy2rI9tQlaIYmA6zGqp_adWmhY_aSWZnwBJzFzab306lc?url=https%3A%2F%2Fwww.21vek.by%2F" class="link-standard" target="_blank" rel="noopener">21vek BY</a> is one of Belarus's largest online retailers — home appliances, electronics, furniture, kitchenware, and even garden equipment under one roof. What impressed me wasn't flashy marketing. It was how straightforward the product pages are: clear specs, honest customer reviews, and delivery options that don't require decoding fine print.</p>
       <figure class="figure-float">
-        <img src="images/21vek-home.jpg" alt="Modern kitchen with refrigerator and home appliances" width="400" height="300" loading="lazy">
+        <img src="/images/21vek-home.jpg" alt="Modern kitchen with refrigerator and home appliances" width="400" height="300" loading="lazy">
         <figcaption>From kitchen appliances to living-room electronics — one stop at 21vek BY.</figcaption>
       </figure>
       <p>I started with small purchases to test the waters — a desk lamp, a set of storage boxes, a kettle I'd been putting off buying. Each order arrived on time, packaged properly, and matched the listing photos. That consistency matters more than any discount banner when you're furnishing a space from scratch. The <a href="https://www.linkbux.com/track/74539HiGqCajgt0oy6skDAkUMzy2rI9tQlaIYmA6zGqp_adWmhY_aSWZnwBJzFzab306lc?url=https%3A%2F%2Fwww.21vek.by%2F" class="link-standard" target="_blank" rel="noopener">21vek BY</a> checkout process was simple, and I received SMS updates at every delivery stage.</p>
@@ -1108,11 +1110,11 @@ function getArticleBody(id) {
       </div>
       <figure class="figure-grid">
         <figure>
-          <img src="images/21vek-appliances.jpg" alt="Washing machine and laundry appliances" width="400" height="300" loading="lazy">
+          <img src="/images/21vek-appliances.jpg" alt="Washing machine and laundry appliances" width="400" height="300" loading="lazy">
           <figcaption>Large appliances with delivery and installation options.</figcaption>
         </figure>
         <figure>
-          <img src="images/21vek-shopping.jpg" alt="Shopping for electronics and gadgets online" width="400" height="300" loading="lazy">
+          <img src="/images/21vek-shopping.jpg" alt="Shopping for electronics and gadgets online" width="400" height="300" loading="lazy">
           <figcaption>Compare electronics and prices before you commit.</figcaption>
         </figure>
       </figure>
@@ -1127,7 +1129,7 @@ function getArticleBody(id) {
       <p>I have a specific frustration with fashion right now: everything looks the same. Scroll through any feed and you'll see the same midi dress, the same neutral palette, the same "effortless" pose in a beige apartment. I wanted something with actual personality — and a friend pointed me toward <a href="https://www.linkbux.com/track/d5991jkCQa3DhnbIeMIkluG7p5FKhR4OZ3fVNX1_aoh7UZ_bHb4SsiGz3V78fZQ3OmuWvkngpL?url=https%3A%2F%2Fwww.murci.co.uk%2F" class="link-product" target="_blank" rel="noopener">Murci</a>.</p>
       <p><a href="https://www.linkbux.com/track/d5991jkCQa3DhnbIeMIkluG7p5FKhR4OZ3fVNX1_aoh7UZ_bHb4SsiGz3V78fZQ3OmuWvkngpL?url=https%3A%2F%2Fwww.murci.co.uk%2F" class="link-standard" target="_blank" rel="noopener">Murci</a> is a UK-based womenswear brand built for women who want to feel confident without dressing like everyone else. Think bold cuts, statement sleeves, rich colours, and silhouettes that photograph well but also work in real life — at dinner, at the office, walking to the tube in the rain.</p>
       <figure class="figure-float right">
-        <img src="images/murci-fashion.jpg" alt="Woman in bold Murci-style fashion editorial outfit" width="400" height="300" loading="lazy">
+        <img src="/images/murci-fashion.jpg" alt="Woman in bold Murci-style fashion editorial outfit" width="400" height="300" loading="lazy">
         <figcaption>The Murci aesthetic: polished, bold, and unapologetically feminine.</figcaption>
       </figure>
       <p>I ordered a midi dress first — deep burgundy, structured shoulders, a slit that felt daring without being impractical. The fabric had weight to it. It didn't cling in weird places or billow when the wind picked up. I wore it to a work event and three people asked where it was from. That never happens with my usual online purchases. Browsing the <a href="https://www.linkbux.com/track/d5991jkCQa3DhnbIeMIkluG7p5FKhR4OZ3fVNX1_aoh7UZ_bHb4SsiGz3V78fZQ3OmuWvkngpL?url=https%3A%2F%2Fwww.murci.co.uk%2F" class="link-standard" target="_blank" rel="noopener">Murci</a> new-arrivals page felt like scrolling through a mood board rather than a warehouse sale.</p>
@@ -1146,11 +1148,11 @@ function getArticleBody(id) {
       </div>
       <figure class="figure-grid">
         <figure>
-          <img src="images/murci-dress.jpg" alt="Elegant Murci-style midi dress for occasion wear" width="400" height="300" loading="lazy">
+          <img src="/images/murci-dress.jpg" alt="Elegant Murci-style midi dress for occasion wear" width="400" height="300" loading="lazy">
           <figcaption>Occasion dresses with structure and personality.</figcaption>
         </figure>
         <figure>
-          <img src="images/murci-style.jpg" alt="Confident woman in bold street style outfit" width="400" height="300" loading="lazy">
+          <img src="/images/murci-style.jpg" alt="Confident woman in bold street style outfit" width="400" height="300" loading="lazy">
           <figcaption>Statement pieces that work beyond the photo shoot.</figcaption>
         </figure>
       </figure>
@@ -1165,7 +1167,7 @@ function getArticleBody(id) {
       <p>For eight months, the largest wall in my living room stayed blank. Not intentionally — I just couldn't commit to a single piece of art expensive enough to anchor the room. Then I saw a friend's gallery wall on Instagram: mismatched frames, different sizes, art that clearly came from different places. It looked collected over time, not bought in one afternoon. She told me most of it came from <a href="https://www.linkbux.com/track/aac5dkehnPV1yVv_bShbS3KYjhmv2JkVHYHFRUY6SrWV46xbiNwlZVXaozHhkPEfAlCT6KS0b?url=https%3A%2F%2Fwww.etsy.com%2F" class="link-product" target="_blank" rel="noopener">Etsy</a>.</p>
       <p><a href="https://www.linkbux.com/track/aac5dkehnPV1yVv_bShbS3KYjhmv2JkVHYHFRUY6SrWV46xbiNwlZVXaozHhkPEfAlCT6KS0b?url=https%3A%2F%2Fwww.etsy.com%2F" class="link-standard" target="_blank" rel="noopener">Etsy</a> is genuinely the best marketplace I've found for affordable, unique art prints. Independent artists sell digital downloads and physical prints at prices that don't require a gallery budget. You can build an entire gallery wall for less than the cost of one framed poster from a department store.</p>
       <figure class="figure-float">
-        <img src="images/gallery-wall.jpg" alt="Living room gallery wall with framed Etsy art prints" width="400" height="300" loading="lazy">
+        <img src="/images/gallery-wall.jpg" alt="Living room gallery wall with framed Etsy art prints" width="400" height="300" loading="lazy">
         <figcaption>A gallery wall built with affordable art prints from Etsy sellers.</figcaption>
       </figure>
       <p>My approach was simple. I picked a colour palette first — warm terracotta, sage green, cream, and black line art — then searched <a href="https://www.linkbux.com/track/aac5dkehnPV1yVv_bShbS3KYjhmv2JkVHYHFRUY6SrWV46xbiNwlZVXaozHhkPEfAlCT6KS0b?url=https%3A%2F%2Fwww.etsy.com%2F" class="link-product" target="_blank" rel="noopener">Etsy</a> for art prints that fit. I mixed botanical illustrations, abstract shapes, and one typography piece with a quote I actually liked. Total spent on prints: under $80. Shopping on <a href="https://www.linkbux.com/track/aac5dkehnPV1yVv_bShbS3KYjhmv2JkVHYHFRUY6SrWV46xbiNwlZVXaozHhkPEfAlCT6KS0b?url=https%3A%2F%2Fwww.etsy.com%2F" class="link-standard" target="_blank" rel="noopener">Etsy</a> felt personal — each print came from a real artist with a shop page and reviews, not a faceless warehouse.</p>
@@ -1184,11 +1186,11 @@ function getArticleBody(id) {
       </div>
       <figure class="figure-grid">
         <figure>
-          <img src="images/gallery-art-prints.jpg" alt="Collection of botanical and abstract art prints" width="400" height="300" loading="lazy">
+          <img src="/images/gallery-art-prints.jpg" alt="Collection of botanical and abstract art prints" width="400" height="300" loading="lazy">
           <figcaption>Mix botanical, abstract, and typography prints for depth.</figcaption>
         </figure>
         <figure>
-          <img src="images/gallery-layout.jpg" alt="Styled living room with curated wall art arrangement" width="400" height="300" loading="lazy">
+          <img src="/images/gallery-layout.jpg" alt="Styled living room with curated wall art arrangement" width="400" height="300" loading="lazy">
           <figcaption>A cohesive palette ties mismatched Etsy prints together.</figcaption>
         </figure>
       </figure>
@@ -1203,7 +1205,7 @@ function getArticleBody(id) {
       <p>My morning routine used to include standing in front of my closet for ten minutes, pulling out three outfits, and settling for whatever required the fewest decisions. I wanted clothes that looked put-together without a styling session — and a colleague mentioned <a href="https://shopthemint.com/" class="link-product" target="_blank" rel="noopener">The Mint Julep Boutique</a>.</p>
       <p><a href="https://shopthemint.com/" class="link-standard" target="_blank" rel="noopener">The Mint Julep Boutique</a> is an online boutique built around everyday wear that actually feels special. Soft fabrics, flattering cuts, and a colour palette that mixes easily. It's the kind of store where you can buy a dress, a top, and a pair of jeans and know they'll all work together — the Southern-inspired, relaxed elegance the brand is known for.</p>
       <figure class="figure-float right">
-        <img src="images/mint-boutique.jpg" alt="Woman in floral midi dress from boutique everyday collection" width="400" height="300" loading="lazy">
+        <img src="/images/mint-boutique.jpg" alt="Woman in floral midi dress from boutique everyday collection" width="400" height="300" loading="lazy">
         <figcaption>Effortless boutique style — floral dresses and easy everyday pieces.</figcaption>
       </figure>
       <p>I started with a floral midi dress — lightweight, comfortable, with a waist that sits in the right place. I wore it to brunch, to work on a casual Friday, and once with a denim jacket to an outdoor concert. Three occasions, one dress, zero styling stress. That's the promise of <a href="https://shopthemint.com/" class="link-product" target="_blank" rel="noopener">The Mint Julep Boutique</a>, and in my experience, they deliver. The site is easy to navigate by category — dresses, tops, new arrivals — which matters when you're shopping on a lunch break.</p>
@@ -1222,11 +1224,11 @@ function getArticleBody(id) {
       </div>
       <figure class="figure-grid">
         <figure>
-          <img src="images/mint-outfit.jpg" alt="Casual boutique outfit with relaxed blouse and jeans" width="400" height="300" loading="lazy">
+          <img src="/images/mint-outfit.jpg" alt="Casual boutique outfit with relaxed blouse and jeans" width="400" height="300" loading="lazy">
           <figcaption>Everyday tops and blouses that pair with anything.</figcaption>
         </figure>
         <figure>
-          <img src="images/mint-casual.jpg" alt="Relaxed everyday summer dress and casual style" width="400" height="300" loading="lazy">
+          <img src="/images/mint-casual.jpg" alt="Relaxed everyday summer dress and casual style" width="400" height="300" loading="lazy">
           <figcaption>Comfortable dresses for brunch, work, and weekends.</figcaption>
         </figure>
       </figure>
@@ -1241,7 +1243,7 @@ function getArticleBody(id) {
       <p>I used to treat sunglasses as a seasonal afterthought — grab whatever was on sale at the airport, lose them within a month, repeat. That changed during a trip to Hawaii, where the light hits differently. The ocean glare on Maui's west coast was so intense that my cheap lenses turned everything flat and grey. A snorkel guide noticed me squinting and said, simply, "You need <a href="https://www.linkbux.com/track/df61z_bqN2mVG9C7t9VdytLTjVbAAS_a5vOX_bUijfNp_be7wVm_agk4uuW2KxolvzeKT_bKDBUUnf?url=https%3A%2F%2Fwww.mauijim.com" class="link-product" target="_blank" rel="noopener">Maui Jim</a>."</p>
       <p><a href="https://www.linkbux.com/track/df61z_bqN2mVG9C7t9VdytLTjVbAAS_a5vOX_bUijfNp_be7wVm_agk4uuW2KxolvzeKT_bKDBUUnf?url=https%3A%2F%2Fwww.mauijim.com" class="link-standard" target="_blank" rel="noopener">Maui Jim</a> started in 1980 on the beaches of Lahaina, Maui — born from a simple frustration with sunglasses that dimmed the world without actually protecting it. The brand's PolarizedPlus2 lens technology became the foundation: glare reduction, colour enhancement, and full UV protection in one lens. Today, <a href="https://www.linkbux.com/track/df61z_bqN2mVG9C7t9VdytLTjVbAAS_a5vOX_bUijfNp_be7wVm_agk4uuW2KxolvzeKT_bKDBUUnf?url=https%3A%2F%2Fwww.mauijim.com" class="link-standard" target="_blank" rel="noopener">Maui Jim</a> is worn everywhere from Pacific coastlines to European city streets — but the Hawaiian origin still shows in how the lenses handle bright, reflective light.</p>
       <figure class="figure-float">
-        <img src="images/maui-jim-beach.jpg" alt="Hawaiian beach with bright ocean sunlight" width="400" height="300" loading="lazy">
+        <img src="/images/maui-jim-beach.jpg" alt="Hawaiian beach with bright ocean sunlight" width="400" height="300" loading="lazy">
         <figcaption>Born on Hawaii's beaches — where glare demands better lens technology.</figcaption>
       </figure>
       <p>I tried a pair of Ho'okipa readers first — lightweight, rimless, designed for active wear. The moment I put them on, the ocean changed. Blues looked deeper. Greens on the shoreline looked sharper. It wasn't a darker view — it was a clearer one. That's the difference polarized lenses make when they're engineered properly, not just tinted dark.</p>
@@ -1260,11 +1262,11 @@ function getArticleBody(id) {
       </div>
       <figure class="figure-grid">
         <figure>
-          <img src="images/maui-jim-sunglasses.jpg" alt="Stylish polarized sunglasses for outdoor wear" width="400" height="300" loading="lazy">
+          <img src="/images/maui-jim-sunglasses.jpg" alt="Stylish polarized sunglasses for outdoor wear" width="400" height="300" loading="lazy">
           <figcaption>Polarized lenses that enhance colour instead of flattening it.</figcaption>
         </figure>
         <figure>
-          <img src="images/maui-jim-lenses.jpg" alt="Close-up of premium sunglasses lenses" width="400" height="300" loading="lazy">
+          <img src="/images/maui-jim-lenses.jpg" alt="Close-up of premium sunglasses lenses" width="400" height="300" loading="lazy">
           <figcaption>Frame styles from sport to classic — all built around the same lens tech.</figcaption>
         </figure>
       </figure>
@@ -1279,7 +1281,7 @@ function getArticleBody(id) {
       <p>For years my gym routine included a ritual I didn't question: train in one outfit, shower, change into something presentable, then carry a sweaty bundle to the nearest café. It was inefficient and, honestly, a little embarrassing when I ran into colleagues still in my oversized university gym tee. A trainer mentioned <a href="https://www.linkbux.com/track/afb2m1iuK_bUbugUtpF0f0NbOPEM17y6ocbZHNnBekZZTWS0qF5Fxq1kVuFw0vI3e?url=https%3A%2F%2Fwww.lskd.co%2F" class="link-product" target="_blank" rel="noopener">LSKD</a> — an Australian activewear brand built around the idea that fitness clothing should work as hard in the street as it does in the gym.</p>
       <p><a href="https://www.linkbux.com/track/afb2m1iuK_bUbugUtpF0f0NbOPEM17y6ocbZHNnBekZZTWS0qF5Fxq1kVuFw0vI3e?url=https%3A%2F%2Fwww.lskd.co%2F" class="link-standard" target="_blank" rel="noopener">LSKD</a> organises its collections around three activities — Training, Running, and All Day Active — which sounds like marketing until you actually wear the pieces across all three. The leggings hold up during squats without going sheer. The running shorts don't ride up on a 5K. And the All Day Active range genuinely passes for casual streetwear when you add a jacket and clean trainers.</p>
       <figure class="figure-float right">
-        <img src="images/lskd-gym.jpg" alt="Woman training in functional activewear at the gym" width="400" height="300" loading="lazy">
+        <img src="/images/lskd-gym.jpg" alt="Woman training in functional activewear at the gym" width="400" height="300" loading="lazy">
         <figcaption>Built for training — squat-proof leggings and supportive sports bras.</figcaption>
       </figure>
       <p>I started with a pair of black leggings and a medium-support sports bra from the <a href="https://www.linkbux.com/track/afb2m1iuK_bUbugUtpF0f0NbOPEM17y6ocbZHNnBekZZTWS0qF5Fxq1kVuFw0vI3e?url=https%3A%2F%2Fwww.lskd.co%2F" class="link-product" target="_blank" rel="noopener">LSKD</a> womens range. The fabric has enough compression to feel secure without cutting off circulation. No awkward waistband roll during deadlifts. After the gym, I wore the same leggings to grab coffee — and nobody looked at me like I'd forgotten to change. That's the gym-to-street test, and <a href="https://www.linkbux.com/track/afb2m1iuK_bUbugUtpF0f0NbOPEM17y6ocbZHNnBekZZTWS0qF5Fxq1kVuFw0vI3e?url=https%3A%2F%2Fwww.lskd.co%2F" class="link-standard" target="_blank" rel="noopener">LSKD</a> passed it on day one.</p>
@@ -1298,11 +1300,11 @@ function getArticleBody(id) {
       </div>
       <figure class="figure-grid">
         <figure>
-          <img src="images/lskd-activewear.jpg" alt="Fitness woman in stylish gym and street activewear" width="400" height="300" loading="lazy">
+          <img src="/images/lskd-activewear.jpg" alt="Fitness woman in stylish gym and street activewear" width="400" height="300" loading="lazy">
           <figcaption>Functional fitness clothing that transitions from studio to street.</figcaption>
         </figure>
         <figure>
-          <img src="images/lskd-street.jpg" alt="Athleisure outfit worn outside the gym" width="400" height="300" loading="lazy">
+          <img src="/images/lskd-street.jpg" alt="Athleisure outfit worn outside the gym" width="400" height="300" loading="lazy">
           <figcaption>All Day Active pieces that work beyond the workout.</figcaption>
         </figure>
       </figure>
@@ -1317,7 +1319,7 @@ function getArticleBody(id) {
       <p>I wore the same brand of daily contact lenses for six years because my high-street optician made switching feel complicated. Reorder in person, wait for a callback, collect from the desk — it was never terrible, just inconvenient enough that I kept putting off price comparisons. A colleague who works in healthcare mentioned <a href="https://www.linkbux.com/track/baccLGTfVYJl75_bf_aF0DCuD9_bgbkgCnprtEjpB5G0CyWtrp3jC_beBL5B5NMt1AI_bx1Gj6pzdJQ_bWUApv?url=https%3A%2F%2Fwww.feelgoodcontacts.com%2F" class="link-product" target="_blank" rel="noopener">Feel Good Contacts</a>, and I was sceptical that an online supplier could match the guidance I got in a physical store.</p>
       <p><a href="https://www.linkbux.com/track/baccLGTfVYJl75_bf_aF0DCuD9_bgbkgCnprtEjpB5G0CyWtrp3jC_beBL5B5NMt1AI_bx1Gj6pzdJQ_bWUApv?url=https%3A%2F%2Fwww.feelgoodcontacts.com%2F" class="link-standard" target="_blank" rel="noopener">Feel Good Contacts</a> is a UK-based online retailer for contact lenses, prescription glasses, and eye care products — staffed by qualified optometrists who verify prescriptions before dispatch. That last detail mattered to me. I didn't want a warehouse shipping lenses from an unverified script. The site checks your prescription against your optician's records, and their team is available for advice if you're unsure about lens type, wearing schedule, or switching brands.</p>
       <figure class="figure-float">
-        <img src="images/feelgood-optometrist.jpg" alt="Qualified optometrist performing an eye exam with a phoropter" width="400" height="300" loading="lazy">
+        <img src="/images/feelgood-optometrist.jpg" alt="Qualified optometrist performing an eye exam with a phoropter" width="400" height="300" loading="lazy">
         <figcaption>Expert advice from qualified optometrists — prescription checks before every order.</figcaption>
       </figure>
       <p>My first order was straightforward. I entered my prescription details, selected my usual daily disposables, and the verification process took a day. An optometrist confirmed everything matched my records before the lenses shipped. The price was noticeably lower than my local optician — roughly 30% less on a three-month supply — without any compromise on brand or expiry dates.</p>
@@ -1336,11 +1338,11 @@ function getArticleBody(id) {
       </div>
       <figure class="figure-grid">
         <figure>
-          <img src="images/feelgood-lenses.jpg" alt="Daily contact lens blister packs, lens case and solution" width="400" height="300" loading="lazy">
+          <img src="/images/feelgood-lenses.jpg" alt="Daily contact lens blister packs, lens case and solution" width="400" height="300" loading="lazy">
           <figcaption>Daily disposables, lens cases, and care essentials — all prescription-verified.</figcaption>
         </figure>
         <figure>
-          <img src="images/feelgood-contacts.jpg" alt="Prescription eyeglasses and contact lens boxes" width="400" height="300" loading="lazy">
+          <img src="/images/feelgood-contacts.jpg" alt="Prescription eyeglasses and contact lens boxes" width="400" height="300" loading="lazy">
           <figcaption>Contact lenses and prescription glasses from one trusted supplier.</figcaption>
         </figure>
       </figure>
@@ -1359,7 +1361,7 @@ function getArticleBody(id) {
       <p>実家が地方にあると、帰るたびに小さなプレッシャーがあります。「手ぶらは気まずい。でも、また定番のお菓子だけじゃ、気持ちが伝わらないな」——三十代になっても、駅のホームで一度立ち止まるんです。両親は「何もいらない」と言うのに、帰って一緒に食べる時間だけは、ちゃんと特別にしたい。</p>
       <p>きっかけは、昨年の師走でした。義妹が「今年は重箱、通販で頼んだよ」と言ってくれたおせち。開けた瞬間、いつものダイニングが少しだけ料亭っぽくなって、父が黙って箸を進めたのを覚えています。あの表情が、「ありがとう」の代わりだった。そこから私は、産地直送のグルメ通販をちゃんと調べるようになり、今では<a href="${SKYNET_AFF}" class="link-standard" target="_blank" rel="noopener sponsored">厳選特産品専門店・匠本舗</a>のページを何度も見返しています。</p>
       <figure class="figure-full">
-        <img src="images/skynet-osechi-cover.jpg" alt="三段重の京おせちが並んだ特別な食卓" width="900" height="506" loading="lazy">
+        <img src="/images/skynet-osechi-cover.jpg" alt="三段重の京おせちが並んだ特別な食卓" width="900" height="506" loading="lazy">
         <figcaption>重箱を開けた瞬間、いつもの食卓が「お祝いの席」に変わる。</figcaption>
       </figure>
       <p><a href="${SKYNET_AFF}" class="link-product" target="_blank" rel="noopener sponsored">匠本舗</a>を知ったのは、<a href="${SKYNET_AFF}" class="link-cta-text" target="_blank" rel="noopener sponsored">かに本舗</a>の冬のかに通販からでした。たらばやずわい、むき身で届く蟹は、実家の冷凍庫にそのまま預けられるサイズ感。何より、両親が「一人では注文できない量」をこちらから贈れるのが、遠方に住む子どもの役目だと感じます。サイト上では<a href="${SKYNET_AFF}" target="_blank" rel="noopener sponsored">かにしゃぶ用のセット</a>や斤量の違う詰め合わせも選べるので、食べる人数に合わせやすいのが助かりました。</p>
@@ -1368,11 +1370,11 @@ function getArticleBody(id) {
       <p>届け日は帰省日の前日か当日午前中に設定する。冷凍・冷蔵の扱いを両親に短く説明する。そして、過去に食べた料理のメモを見ながら重箱を選ぶ——たったこれだけで、失敗がぐっと減ります。<a href="${SKYNET_AFF}" class="link-standard" target="_blank" rel="noopener sponsored">匠本舗</a>は商品ページに人数目安やお届けに関する注意が載っているので、電話で母に確認しながら画面を見られるのも、オンラインならではだと思います。</p>
       <figure class="figure-grid">
         <figure>
-          <img src="images/skynet-jubako-wayo.jpg" alt="和洋中が詰まった一段重のおせち" width="400" height="300" loading="lazy">
+          <img src="/images/skynet-jubako-wayo.jpg" alt="和洋中が詰まった一段重のおせち" width="400" height="300" loading="lazy">
           <figcaption>和洋中がひと箱に。好き嫌いのある家族でも取り分けやすい。</figcaption>
         </figure>
         <figure>
-          <img src="images/skynet-osechi-sandan.jpg" alt="三段重の華やかなおせち料理" width="400" height="300" loading="lazy">
+          <img src="/images/skynet-osechi-sandan.jpg" alt="三段重の華やかなおせち料理" width="400" height="300" loading="lazy">
           <figcaption>来客や帰省のある年は、三段重で席に華やぎを。</figcaption>
         </figure>
       </figure>
@@ -1386,7 +1388,7 @@ function getArticleBody(id) {
       </div>
       <p>通販で食品を贈るとき、私が気にするのは三点だけです。届くまでの目安がはっきりしていること、化粧箱のまま渡せること、そして「説明しすぎなくても伝わる品質」であること。<a href="${SKYNET_AFF}" class="link-product" target="_blank" rel="noopener sponsored">かに本舗</a>では、ずわい・たらば・毛蟹など旬ごとのラインナップがまとまって見られます。初めて贈る人でも、素材や保管方法が読みやすい。荷物を抱えて新幹線に乗らなくて済むのは、年を重ねると本当にありがたい。</p>
       <figure class="figure-float right">
-        <img src="images/skynet-osechi-nidan.jpg" alt="特大の二段重おせち" width="400" height="300" loading="lazy">
+        <img src="/images/skynet-osechi-nidan.jpg" alt="特大の二段重おせち" width="400" height="300" loading="lazy">
         <figcaption>人数が多い実家なら、二段重・特大サイズも選択肢に。</figcaption>
       </figure>
       <p>正直、昔は「通販＝ちょっと寂しい手土産」と思っていました。でも、箱を開けて一緒に「おいしいね」と言える回数が増えると、価値の正体がわかります。贈る側も食べる側も、準備の負担が減って、会話の時間だけが残る。それが、私にとっての特別な食卓です。</p>
@@ -1396,7 +1398,7 @@ function getArticleBody(id) {
         <p>年末に実家へ向かう前の一週間、私はいま、おせちのメニュー表を画面で眺めながら母に電話しています。「昆布巻き、苦手じゃなくなった？」「蟹は刺身でいい？」小さな確認のやりとりが、帰る楽しみになりました。<a href="${SKYNET_AFF}" class="link-standard" target="_blank" rel="noopener sponsored">明太子</a>や京の佃煮など、普段は惜しんで買わないラインナップもあり、義理の妹への内祝いにも使えそうだとメモしています。</p>
       </div>
       <figure class="figure-float">
-        <img src="images/skynet-osechi-wagozen.jpg" alt="割烹監修の高級おせち重箱" width="400" height="300" loading="lazy">
+        <img src="/images/skynet-osechi-wagozen.jpg" alt="割烹監修の高級おせち重箱" width="400" height="300" loading="lazy">
         <figcaption>北陸の割烹仕立てなど、土地の味を実家に届ける贈り物にも。</figcaption>
       </figure>
       <p>両親の家には、まだ「お正月くらいはちゃんとした食事を」と言う義理堅い空気があります。だからこそ、重箱の蓋を開けたときに少し誇らしげな顔をするのを見るのが、遠くに住む私の小さな朗らかさでもある。通販だからこそ届く、地方の味や料亭仕立ての一品は、帰省ギフトとして心に残りやすいと感じています。</p>
@@ -1417,7 +1419,7 @@ function getArticleBody(id) {
     <p>This is one of those stories I didn't expect to write. I started experimenting with something small — a habit, a product, a routine — and it changed how I think about the bigger picture. I'm sharing this because friends keep asking, and I'd rather write it once than repeat myself at every dinner.</p>
     <p>What I learned wasn't revolutionary. It was embarrassingly simple once I saw it clearly. The hard part was paying attention long enough to notice the pattern. Most of us are too busy reacting to stop and observe.</p>
     <figure class="figure-float">
-      <img src="images/journal-books.jpg" alt="Lifestyle detail" width="400" height="300" loading="lazy">
+      <img src="/images/journal-books.jpg" alt="Lifestyle detail" width="400" height="300" loading="lazy">
       <figcaption>Small details matter more than big gestures.</figcaption>
     </figure>
     <p>I tried the obvious solutions first — apps, gadgets, systems recommended by people with more followers than sense. None of them stuck. What worked was boring, repeatable, and didn't require a subscription.</p>
@@ -1435,11 +1437,11 @@ function getArticleBody(id) {
     </div>
     <figure class="figure-grid">
       <figure>
-        <img src="images/planner-desk.jpg" alt="Detail one" width="400" height="300" loading="lazy">
+        <img src="/images/planner-desk.jpg" alt="Detail one" width="400" height="300" loading="lazy">
         <figcaption>The setup that finally worked.</figcaption>
       </figure>
       <figure>
-        <img src="images/coffee-morning.jpg" alt="Detail two" width="400" height="300" loading="lazy">
+        <img src="/images/coffee-morning.jpg" alt="Detail two" width="400" height="300" loading="lazy">
         <figcaption>Context matters more than tools.</figcaption>
       </figure>
     </figure>
