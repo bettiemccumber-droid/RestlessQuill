@@ -1022,6 +1022,17 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
+.post-disclosure {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  background: #f4f0eb;
+  border: 1px solid #d8d0c8;
+  border-radius: var(--radius-sm);
+  color: #5c534a;
+}
+
 .figure-full,
 .figure-float,
 .figure-grid {

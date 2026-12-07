@@ -29,7 +29,8 @@ const IMG = {
   vekHome: 'images/21vek-home.jpg',
   mauiJim: 'images/maui-jim-sunglasses.jpg',
   lskdActivewear: 'images/lskd-activewear.jpg',
-  feelGoodContacts: 'images/feelgood-contacts.jpg'
+  feelGoodContacts: 'images/feelgood-contacts.jpg',
+  skynetOsechi: 'images/skynet-osechi-cover.jpg'
 };
 
 /**
@@ -156,6 +157,16 @@ const ARTICLES = [
     image: IMG.espresso,
     excerpt: 'I used to spend $6 a day at the café downstairs until I did the math and felt physically ill. The Breville Barista Express wasn\'t cheap, but my morning ritual is now the one part of my day I actually look forward to. The latte art is still terrible, but the coffee is perfect.',
     slug: 'espresso-machine-sanity'
+  },
+  {
+    id: 18,
+    date: '2025-11-26',
+    category: 'food',
+    categoryLabel: 'Food / 和食',
+    title: '実家への手土産にもおすすめ。家族で囲む特別な食卓にぴったり',
+    image: IMG.skynetOsechi,
+    excerpt: '帰省のたびに「何を持っていこう」と立ち止まる私。スーパーの詰め合わせでは伝えきれない気持ちを、届けてくれたのは重箱に並んだおせちと、かに本舗で見つけた冬のごちそうでした。',
+    slug: 'jikka-temiyage-osechi-takushoku'
   },
   {
     id: 4,
@@ -1200,6 +1211,54 @@ function getArticleBody(id) {
       <p>I'm on my fourth order now. Same lenses, same quality, lower cost, and I still have access to qualified optometrists when I need advice. For something as personal as eye care, that combination is exactly what I wanted from an online supplier. <a href="https://www.linkbux.com/track/baccLGTfVYJl75_bf_aF0DCuD9_bgbkgCnprtEjpB5G0CyWtrp3jC_beBL5B5NMt1AI_bx1Gj6pzdJQ_bWUApv?url=https%3A%2F%2Fwww.feelgoodcontacts.com%2F" class="link-standard" target="_blank" rel="noopener">Feel Good Contacts</a> earned my trust by treating prescriptions seriously — not as a formality.</p>
       <div class="callout-platform">
         <strong>Prescription note:</strong> You'll need a valid, in-date prescription to order from <a href="https://www.linkbux.com/track/baccLGTfVYJl75_bf_aF0DCuD9_bgbkgCnprtEjpB5G0CyWtrp3jC_beBL5B5NMt1AI_bx1Gj6pzdJQ_bWUApv?url=https%3A%2F%2Fwww.feelgoodcontacts.com%2F" target="_blank" rel="noopener">Feel Good Contacts</a>. If yours has expired, book an eye test first — the site won't dispatch without verified details, and that's a feature, not a bug.
+      </div>`,
+    18: `
+      <p class="post-disclosure"><strong>PR</strong>｜本記事はプロモーションを含みます。</p>
+      <p>実家が地方にあると、帰るたびに小さなプレッシャーがあります。「手ぶらは気まずい。でも、また定番のお菓子だけじゃ、気持ちが伝わらないな」——三十代になっても、駅のホームで一度立ち止まるんです。両親は「何もいらない」と言うのに、帰って一緒に食べる時間だけは、ちゃんと特別にしたい。</p>
+      <p>きっかけは、昨年の師走でした。義妹が「今年は重箱、通販で頼んだよ」と言ってくれたおせち。開けた瞬間、いつものダイニングが少しだけ料亭っぽくなって、父が黙って箸を進めたのを覚えています。あの表情が、「ありがとう」の代わりだった。そこから私は、産地直送のグルメ通販をちゃんと調べるようになり、今では<a href="https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni" target="_blank" rel="noopener sponsored">厳選特産品専門店・匠本舗</a>のページを何度も見返しています。</p>
+      <figure class="figure-full">
+        <img src="images/skynet-osechi-cover.jpg" alt="三段重の京おせちが並んだ特別な食卓" width="900" height="506" loading="lazy">
+        <figcaption>重箱を開けた瞬間、いつもの食卓が「お祝いの席」に変わる。</figcaption>
+      </figure>
+      <p><a href="https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni" target="_blank" rel="noopener sponsored">匠本舗</a>を知ったのは、かに通販の<strong>かに本舗</strong>からでした。冬のたらばやずわい、むき身で届く蟹は、実家の冷凍庫にそのまま安心して預けられるサイズ感。何より、両親が「一人では注文できない量」をこちらから贈れるのが、遠方に住む子どもの役目だと感じます。</p>
+      <p>手土産として選ぶなら、歳末年始の<strong>おせち</strong>が私の定番になりつつあります。料亭監修の二段重・三段重は、写真以上に彩りが豊かで、和の古典から洋の一品まで、世代の好みがちょうど混ざる。母は黒豆から、父は海老や焼き物を静かに取り分ける。その間にこちらがお雑煮を準備すれば、市買いの一品では作れない「家族の正月」ができます。</p>
+      <figure class="figure-grid">
+        <figure>
+          <img src="images/skynet-jubako-wayo.jpg" alt="和洋中が詰まった一段重のおせち" width="400" height="300" loading="lazy">
+          <figcaption>和洋中がひと箱に。好き嫌いのある家族でも取り分けやすい。</figcaption>
+        </figure>
+        <figure>
+          <img src="images/skynet-osechi-sandan.jpg" alt="三段重の華やかなおせち料理" width="400" height="300" loading="lazy">
+          <figcaption>来客や帰省のある年は、三段重で席に華やぎを。</figcaption>
+        </figure>
+      </figure>
+      <div class="sponsor-widget">
+        <span class="sponsor-label">PR</span>
+        <div class="sponsor-logo">匠本舗</div>
+        <div class="sponsor-text">
+          <p>おせち・かにの通販なら匠本舗（かに本舗）。お届け日の指定や年末年始の配送にも対応。会員は購入額の一部がポイント還元されます。</p>
+        </div>
+        <a href="https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni" class="btn btn-primary" target="_blank" rel="noopener sponsored">匠本舗 公式サイトを見る →</a>
+      </div>
+      <p>通販で食品を贈るとき、私が気にするのは三点だけです。届くまでの目安がはっきりしていること、化粧箱のまま渡せること、そして「説明しすぎなくても伝わる品質」であること。<a href="https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni" target="_blank" rel="noopener sponsored">かに本舗</a>のサイトは、商品ごとに素材やお届けの注意が読みやすく、初めて贈る人でも迷いにくい。帰省日に合わせて届けてくれるので、荷物を抱えて新幹線に乗らなくて済むのも、膝が楽でうれしい現実です。</p>
+      <figure class="figure-float right">
+        <img src="images/skynet-osechi-nidan.jpg" alt="特大の二段重おせち" width="400" height="300" loading="lazy">
+        <figcaption>人数が多い実家なら、二段重・特大サイズも選択肢に。</figcaption>
+      </figure>
+      <p>正直、昔は「通販＝ちょっと寂しい手土産」と思っていました。でも、箱を開けて一緒に「おいしいね」と言える回数が増えると、価値の正体がわかります。贈る側も食べる側も、準備の負担が減って、会話の時間だけが残る。それが、私にとっての特別な食卓です。</p>
+      <div class="clearfix">
+        <p>年末に実家へ向かう前の一週間、私はいま、おせちのメニュー表を画面で眺めながら母に電話しています。「昆布巻き、苦手じゃなくなった？」「蟹は刺身でいい？」小さな確認のやりとりが、帰る楽しみになりました。明太子や京の佃煮など、普段は惜しんで買わないラインナップもあり、義理の妹への内祝いにも使えそうだとメモしています。</p>
+      </div>
+      <figure class="figure-float">
+        <img src="images/skynet-osechi-wagozen.jpg" alt="割烹監修の高級おせち重箱" width="400" height="300" loading="lazy">
+        <figcaption>北陸の割烹仕立てなど、土地の味を実家に届ける贈り物にも。</figcaption>
+      </figure>
+      <h2>手土産に迷ったら、まず「一緒に食べる日」を決める</h2>
+      <p>ブランド品や地域の名産より先に、「いつ、誰と、何を食べたいか」を決めると選びやすいです。正月前後ならおせち、年越し近ければ蟹。そして、迷ったときは<a href="https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni" target="_blank" rel="noopener sponsored">匠本舗の通販サイト</a>で届け日と人数を確認する。それだけで、ギフトが「物」から「思い出の入口」に変わります。</p>
+      <h2>家族への贈り物として、また頼みたいと思った理由</h2>
+      <p>派手なコピーではなく、届いたあとの静かな満足感。箸が進む音、湯のみを置く音、テレビの音量を少し下げる父。そういう日常の一部として美味しいものが入ってきてくれることに、感謝しています。来年の帰省も、きっと同じように——写真より少しだけ早く届く重箱を、玄関で受け取りたいと思います。</p>
+      <div class="callout-platform">
+        <strong>ご注文前に：</strong>食品の性質上、出荷後のキャンセル・返品ができない場合があります。届きましたら内容をすぐご確認ください。詳しくは<a href="https://www.linkbux.com/track/cbc1yOfcjyuaJDRX8a2nqv6vkLTGdgaHtrtzYapX9t7s3f1hW0VBIzKywQ44H1daEPA_aYjzFKKs_c?url=https%3A%2F%2Fskynet-c.jp%2F%3Futm_source%3Daffiliate%26utm_medium%3Daccesstrade%26utm_campaign%3Dsepteni" target="_blank" rel="noopener sponsored">匠本舗（かに本舗）</a>の案内をご参照ください。
       </div>`
   };
 
