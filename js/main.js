@@ -34,12 +34,94 @@ const IMG = {
 };
 
 /**
- * Builds post detail URL — hash survives serve clean-URL redirects
+ * Finds a static article by numeric id.
  * @param {number} id
+ * @returns {Object|undefined}
+ */
+function findArticleById(id) {
+  return ARTICLES.find((a) => a.id === id);
+}
+
+/**
+ * Builds post detail URL (slug-based when available).
+ * @param {number|Object} articleOrId Article object or numeric id
  * @returns {string}
  */
-function getPostUrl(id) {
+function getPostUrl(articleOrId) {
+  const article = typeof articleOrId === 'object' && articleOrId !== null
+    ? articleOrId
+    : findArticleById(articleOrId);
+  if (article?.slug) {
+    return `/post/${encodeURIComponent(article.slug)}`;
+  }
+  const id = article?.id ?? articleOrId;
   return `post-detail.html?id=${id}#${id}`;
+}
+
+/**
+ * Resolves slug from query string or hash.
+ * @returns {string}
+ */
+function getSlugFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const querySlug = params.get('slug');
+  if (querySlug) return querySlug;
+
+  const pathMatch = window.location.pathname.match(/\/post\/([^/]+)\/?$/i);
+  if (pathMatch?.[1]) {
+    try {
+      return decodeURIComponent(pathMatch[1]);
+    } catch {
+      return pathMatch[1];
+    }
+  }
+
+  const hash = window.location.hash.replace(/^#/, '').trim();
+  if (hash && Number.isNaN(Number(hash))) return hash;
+
+  return '';
+}
+
+/**
+ * Replaces legacy post-detail?id= URLs with slug path when possible.
+ * @param {Object} article
+ */
+function maybeCanonicalizePostUrl(article) {
+  if (!article?.slug || getSlugFromUrl() === article.slug) return;
+
+  const onLegacyDetail = /post-detail\.html$/i.test(window.location.pathname);
+  const queryId = new URLSearchParams(window.location.search).get('id');
+  const hashId = window.location.hash.replace(/^#/, '');
+  const isLegacyId = Boolean(queryId) || /^\d+$/.test(hashId);
+  if (!onLegacyDetail && !isLegacyId) return;
+
+  history.replaceState(null, '', getPostUrl(article));
+}
+
+/**
+ * Resolves a static article from the current URL (slug, legacy id, or hash).
+ * @returns {Object}
+ */
+function getArticleFromUrl() {
+  const slug = getSlugFromUrl();
+  if (slug) {
+    const bySlug = ARTICLES.find((a) => a.slug === slug);
+    if (bySlug) return bySlug;
+  }
+
+  const hash = window.location.hash.replace(/^#/, '');
+  const hashId = parseInt(hash, 10);
+  if (hashId >= 1) {
+    const byHashId = findArticleById(hashId);
+    if (byHashId) return byHashId;
+  }
+
+  const queryId = parseInt(new URLSearchParams(window.location.search).get('id'), 10);
+  if (queryId >= 1) {
+    return findArticleById(queryId) || ARTICLES[0];
+  }
+
+  return ARTICLES[0];
 }
 
 /**
@@ -47,13 +129,7 @@ function getPostUrl(id) {
  * @returns {number}
  */
 function getPostIdFromUrl() {
-  const hashId = parseInt(window.location.hash.replace(/^#/, ''), 10);
-  if (hashId >= 1) return hashId;
-
-  const queryId = parseInt(new URLSearchParams(window.location.search).get('id'), 10);
-  if (queryId >= 1) return queryId;
-
-  return 1;
+  return getArticleFromUrl().id;
 }
 
 /** @type {Array<Object>} Article metadata (newest → oldest) */
@@ -66,7 +142,8 @@ const ARTICLES = [
     title: '実家への手土産にもおすすめ。家族で囲む特別な食卓にぴったり',
     image: IMG.skynetOsechi,
     excerpt: '帰省のたびに「何を持っていこう」と立ち止まる私。スーパーの詰め合わせでは伝えきれない気持ちを、届けてくれたのは重箱に並んだおせちと、かに本舗で見つけた冬のごちそうでした。',
-    slug: 'jikka-temiyage-osechi-takushoku'
+    slug: 'jikka-temiyage-osechi-takushoku',
+    promo: 'PR'
   },
   {
     id: 17,
@@ -333,6 +410,38 @@ function getBadgeClass(category) {
 }
 
 /**
+ * PR/Ad badge for article cards (list, blog grid, post header).
+ * @param {Object} article
+ * @param {'overlay'|'inline'} [variant]
+ * @returns {string}
+ */
+function renderCardPromoBadge(article, variant = 'overlay') {
+  if (!article || !article.promo) return '';
+  const label = article.promo === true ? 'PR' : String(article.promo);
+  const extra = variant === 'inline' ? ' card-pr-badge-inline' : '';
+  return `<span class="card-pr-badge${extra}" aria-label="広告・プロモーション">${label}</span>`;
+}
+
+/**
+ * Injects PR badge on blog card image and meta when article.promo is set.
+ * @param {HTMLElement} card
+ * @param {Object} article
+ */
+function applyCardPromoBadge(card, article) {
+  if (!article.promo || !card) return;
+
+  const imgLink = card.querySelector('.card-image') || card.querySelector('.card-thumb');
+  if (imgLink && !imgLink.querySelector('.card-pr-badge')) {
+    imgLink.insertAdjacentHTML('afterbegin', renderCardPromoBadge(article, 'overlay'));
+  }
+
+  const meta = card.querySelector('.card-meta');
+  if (meta && !meta.querySelector('.card-pr-badge-inline')) {
+    meta.insertAdjacentHTML('afterbegin', renderCardPromoBadge(article, 'inline'));
+  }
+}
+
+/**
  * Generates star string from count
  * @param {number} count
  * @returns {string}
@@ -422,30 +531,34 @@ function initHomeFeed() {
 
     if (isFeatured) {
       card.innerHTML = `
-        <a href="${getPostUrl(article.id)}" class="card-image">
+        <a href="${getPostUrl(article)}" class="card-image">
+          ${renderCardPromoBadge(article)}
           <img src="${article.image}" alt="${article.title}" width="640" height="400" loading="lazy">
         </a>
         <div class="card-body">
           <div class="card-meta">
+            ${renderCardPromoBadge(article, 'inline')}
             <span class="badge ${getBadgeClass(article.category)}">${article.categoryLabel}</span>
             <time class="card-date">${article.date}</time>
           </div>
-          <h2 class="card-title"><a href="${getPostUrl(article.id)}">${article.title}</a></h2>
+          <h2 class="card-title"><a href="${getPostUrl(article)}">${article.title}</a></h2>
           <p class="card-excerpt">${article.excerpt}</p>
-          <a href="${getPostUrl(article.id)}" class="card-link">Read More →</a>
+          <a href="${getPostUrl(article)}" class="card-link">Read More →</a>
         </div>`;
       featuredRow.appendChild(card);
     } else {
       card.innerHTML = `
-        <a href="${getPostUrl(article.id)}" class="card-thumb">
+        <a href="${getPostUrl(article)}" class="card-thumb">
+          ${renderCardPromoBadge(article)}
           <img src="${article.image}" alt="${article.title}" width="120" height="80" loading="lazy">
         </a>
         <div class="card-body">
           <div class="card-meta">
+            ${renderCardPromoBadge(article, 'inline')}
             <span class="badge ${getBadgeClass(article.category)}">${article.categoryLabel}</span>
             <time class="card-date">${article.date}</time>
           </div>
-          <h3 class="card-title"><a href="${getPostUrl(article.id)}">${article.title}</a></h3>
+          <h3 class="card-title"><a href="${getPostUrl(article)}">${article.title}</a></h3>
           <p class="card-excerpt">${article.excerpt.substring(0, 120)}…</p>
         </div>`;
       feed.appendChild(card);
@@ -539,7 +652,7 @@ async function initBlogPage() {
     const excerptEl = card.querySelector('.card-excerpt');
     const readLink = card.querySelector('.card-link');
 
-    const postUrl = getPostUrl(article.id);
+    const postUrl = getPostUrl(article);
     card.querySelectorAll('a').forEach((link) => {
       link.href = postUrl;
     });
@@ -558,6 +671,8 @@ async function initBlogPage() {
     }
     if (excerptEl) excerptEl.textContent = article.excerpt;
     if (readLink) readLink.href = postUrl;
+
+    applyCardPromoBadge(card, article);
 
     grid.appendChild(card);
   });
@@ -667,37 +782,15 @@ function initProductsPage() {
 }
 
 /**
- * Renders a single article on the post detail page
+ * Renders one static ARTICLES entry on the post detail page.
+ * @param {Object} article
  */
-function renderPostDetail() {
+function renderStaticPostDetail(article) {
   const container = document.getElementById('post-content');
-  if (!container) return;
+  if (!container || !article) return;
 
-  const publishedSlug = new URLSearchParams(window.location.search).get('slug');
-  if (publishedSlug) {
-    fetch(`/api/posts/${encodeURIComponent(publishedSlug)}`, { cache: 'no-store' })
-      .then((response) => (response.ok ? response.json() : null))
-      .then(async (body) => {
-        if (!body || typeof body.bodyHtml !== 'string') return;
-        const listResponse = await fetch('/api/posts', { cache: 'no-store' });
-        const posts = listResponse.ok ? await listResponse.json() : [];
-        const meta = Array.isArray(posts) ? posts.find((item) => item.slug === publishedSlug) : null;
-        document.title = `${meta?.title || 'Article'} — RestlessQuil`;
-        const headerEl = document.getElementById('post-header-content');
-        if (headerEl) headerEl.innerHTML = `<h1>${meta?.title || ''}</h1><p>${meta?.excerpt || ''}</p>`;
-        container.innerHTML = body.bodyHtml;
-        const hero = document.getElementById('post-hero-img');
-        if (hero && meta?.image) {
-          hero.src = meta.image;
-          hero.alt = meta.title || '';
-        }
-      })
-      .catch(() => {});
-    return;
-  }
+  maybeCanonicalizePostUrl(article);
 
-  const id = getPostIdFromUrl();
-  const article = ARTICLES.find((a) => a.id === id) || ARTICLES[0];
   const index = ARTICLES.findIndex((a) => a.id === article.id);
   const prevArticle = ARTICLES[index + 1];
   const nextArticle = ARTICLES[index - 1];
@@ -710,6 +803,7 @@ function renderPostDetail() {
   if (headerEl) {
     headerEl.innerHTML = `
       <div class="post-meta">
+        ${renderCardPromoBadge(article, 'inline')}
         <span class="badge ${getBadgeClass(article.category)}">${article.categoryLabel}</span>
         <time class="card-date">${article.date}</time>
       </div>
@@ -726,7 +820,7 @@ function renderPostDetail() {
   const navNext = document.getElementById('nav-next');
   if (navPrev && prevArticle) {
     navPrev.style.display = '';
-    navPrev.href = getPostUrl(prevArticle.id);
+    navPrev.href = getPostUrl(prevArticle);
     navPrev.innerHTML = `
       <img src="${prevArticle.image}" alt="" width="64" height="64" loading="lazy">
       <div>
@@ -739,7 +833,7 @@ function renderPostDetail() {
 
   if (navNext && nextArticle) {
     navNext.style.display = '';
-    navNext.href = getPostUrl(nextArticle.id);
+    navNext.href = getPostUrl(nextArticle);
     navNext.innerHTML = `
       <div style="text-align:right;">
         <span class="nav-label">Next →</span>
@@ -755,6 +849,45 @@ function renderPostDetail() {
 }
 
 /**
+ * Renders a single article on the post detail page
+ */
+function renderPostDetail() {
+  const container = document.getElementById('post-content');
+  if (!container) return;
+
+  const slug = getSlugFromUrl();
+  if (slug) {
+    const staticArticle = ARTICLES.find((a) => a.slug === slug);
+    if (staticArticle) {
+      renderStaticPostDetail(staticArticle);
+      return;
+    }
+
+    fetch(`/api/posts/${encodeURIComponent(slug)}`, { cache: 'no-store' })
+      .then((response) => (response.ok ? response.json() : null))
+      .then(async (body) => {
+        if (!body || typeof body.bodyHtml !== 'string') return;
+        const listResponse = await fetch('/api/posts', { cache: 'no-store' });
+        const posts = listResponse.ok ? await listResponse.json() : [];
+        const meta = Array.isArray(posts) ? posts.find((item) => item.slug === slug) : null;
+        document.title = `${meta?.title || 'Article'} — RestlessQuil`;
+        const headerEl = document.getElementById('post-header-content');
+        if (headerEl) headerEl.innerHTML = `<h1>${meta?.title || ''}</h1><p>${meta?.excerpt || ''}</p>`;
+        container.innerHTML = body.bodyHtml;
+        const hero = document.getElementById('post-hero-img');
+        if (hero && meta?.image) {
+          hero.src = meta.image;
+          hero.alt = meta.title || '';
+        }
+      })
+      .catch(() => {});
+    return;
+  }
+
+  renderStaticPostDetail(getArticleFromUrl());
+}
+
+/**
  * Renders sticky sidebar on post detail page
  * @param {Object} currentArticle
  */
@@ -766,7 +899,7 @@ function renderPostSidebar(currentArticle) {
 
   const relatedHtml = related.map((a) => `
     <li>
-      <a href="${getPostUrl(a.id)}">
+      <a href="${getPostUrl(a)}">
         <img src="${a.image}" alt="" width="72" height="48" loading="lazy">
         <span class="sidebar-post-meta">
           <span class="badge ${getBadgeClass(a.category)}">${a.categoryLabel}</span>

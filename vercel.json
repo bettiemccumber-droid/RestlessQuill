@@ -1,4 +1,10 @@
 {
+  "rewrites": [
+    {
+      "source": "/post/:slug",
+      "destination": "/post-detail.html?slug=:slug"
+    }
+  ],
   "functions": {
     "api/posts/index.js": {
       "includeFiles": "js/main.js"
